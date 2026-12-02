@@ -169,7 +169,8 @@ enabledAddons:
   # FLIP THE DEFAULT only once the image is in a public registry (a consolidated
   # public ECR for OAP images is planned). Move the flag and the image pointer in
   # the same change -- see that registry entry for the tag lockstep rule.
-  agent_evaluation: false
+  # TEST BRANCH ONLY (#136 live test)
+  agent_evaluation: true
   # Agent harness (applications/agent-evaluation/agent-harness.md section 4.1):
   # the one switch for both agent-evaluation harness.enabled and
   # oam-agent-components global.agentEvaluation.harnessEnabled, read from the
