@@ -32,32 +32,3 @@ spec:
             memory: 512Mi
           limits:
             memory: 1Gi
----
-apiVersion: core.oam.dev/v1beta1
-kind: Application
-metadata:
-  name: eval-imageless-b
-  namespace: agents
-spec:
-  components:
-    - name: eval-imageless-b
-      type: agent
-      properties:
-        description: "#136 live test agent B"
-        systemMessage: >-
-          You are a concise assistant. Answer in one or two sentences.
-        modelConfig:
-          modelId: claude-sonnet
-        evaluation:
-          enabled: true
-          strictness: medium
-          sampling: 1
-          evaluators:
-            - helpfulness
-        registerWithGateway: false
-        resources:
-          requests:
-            cpu: 250m
-            memory: 512Mi
-          limits:
-            memory: 1Gi
