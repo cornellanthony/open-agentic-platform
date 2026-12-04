@@ -1,0 +1,25 @@
+# TEST BRANCH ONLY (#136 live test). Applied once, the same way the agentic
+# bootstrap applies its own Application; from then on ArgoCD syncs the agents
+# from git and nothing about them is applied by hand.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: test-136-agents
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/cornellanthony/open-agentic-platform.git
+    targetRevision: test/136-live
+    path: gitops/test-136
+    directory:
+      include: agents.yaml
+  destination:
+    name: antcorne-hub
+    namespace: agents
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

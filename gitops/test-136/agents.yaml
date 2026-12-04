@@ -1,0 +1,63 @@
+# TEST BRANCH ONLY (#136 live test). Two agents in one evaluation group:
+# same evaluator, judge and sampling, so they normally share ONE rule. With
+# ruleBodyBudgetBytes 560 (registry/observability.yaml on this branch) the rule
+# for both is 582 bytes and for one 537, so the reconciler must split them into
+# two sibling rules. Both use the platform default image, which emits the
+# agent:<cluster>/<namespace>/<name> trace tag the rules filter on.
+apiVersion: core.oam.dev/v1beta1
+kind: Application
+metadata:
+  name: eval-imageless
+  namespace: agents
+spec:
+  components:
+    - name: eval-imageless
+      type: agent
+      properties:
+        description: "#136 live test agent A"
+        systemMessage: >-
+          You are a concise assistant. Answer in one or two sentences.
+        modelConfig:
+          modelId: claude-sonnet
+        evaluation:
+          enabled: true
+          strictness: medium
+          sampling: 1
+          evaluators:
+            - helpfulness
+        registerWithGateway: false
+        resources:
+          requests:
+            cpu: 250m
+            memory: 512Mi
+          limits:
+            memory: 1Gi
+---
+apiVersion: core.oam.dev/v1beta1
+kind: Application
+metadata:
+  name: eval-imageless-b
+  namespace: agents
+spec:
+  components:
+    - name: eval-imageless-b
+      type: agent
+      properties:
+        description: "#136 live test agent B"
+        systemMessage: >-
+          You are a concise assistant. Answer in one or two sentences.
+        modelConfig:
+          modelId: claude-sonnet
+        evaluation:
+          enabled: true
+          strictness: medium
+          sampling: 1
+          evaluators:
+            - helpfulness
+        registerWithGateway: false
+        resources:
+          requests:
+            cpu: 250m
+            memory: 512Mi
+          limits:
+            memory: 1Gi
